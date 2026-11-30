@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Fardin Al Fuad | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #38bdf8;
+      --accent: #34d399;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 55%, #090d16 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 2.25rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    .hero-info {
+      flex: 1 1 540px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 60ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .pill strong {
+      color: var(--accent);
+    }
+
+    .avatar-card {
+      flex: 0 0 auto;
+      width: 155px;
+      height: 155px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.35);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .avatar-initials {
+      font-size: 2.5rem;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .avatar-roll {
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+      background: rgba(15, 23, 42, 0.35);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      color: #f8fafc;
+    }
+
+    /* Section Headings */
+    .section {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.85rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* Gallery / Photo Showcase */
+    .photo-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .photo-card img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .photo-caption strong {
+      color: var(--text);
+    }
+
+    /* Nicely Presented Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    thead {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    th {
+      padding: 0.95rem 1.2rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.95rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.96rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    .field-label {
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 34%;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent);
+    }
+
+    /* Nicely Presented Lists Grid */
+    .lists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .list-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+    }
+
+    .list-card h3 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Custom Unordered List */
+    ul.styled-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    ul.styled-ul li {
+      position: relative;
+      padding-left: 1.65rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    ul.styled-ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Custom Ordered List */
+    ol.styled-ol {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    ol.styled-ol li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.1rem;
+      font-size: 0.95rem;
+    }
+
+    ol.styled-ol li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Address Highlight & Copy Button */
+    .address-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 1.2rem 1.4rem;
+      border-radius: 14px;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .hero {
+        padding: 1.75rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header>
+      <div class="brand">Fardin.Portfolio</div>
+      <ul class="nav-links">
+        <li><a href="#profile">Profile Table</a></li>
+        <li><a href="#gallery">Photo</a></li>
+        <li><a href="#lists">Skills &amp; Goals</a></li>
+        <li><a href="#academics">Overview</a></li>
+        <li><a href="#address">Address</a></li>
+      </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-info">
+        <span class="badge">Rajshahi Cantonment Public School and College</span>
+        <h1>Md. Fardin Al Fuad</h1>
+        <p>
+          Student of <strong>Rajshahi Cantonment Public School and College</strong>, representing <strong>Shapla</strong> and <strong>Padma</strong> with Roll <strong>600</strong>.
+        </p>
+        <div class="quick-pills">
+          <div class="pill"><strong>Roll:</strong> 600</div>
+          <div class="pill"><strong>From:</strong> Shapla</div>
+          <div class="pill"><strong>Home:</strong> Padma</div>
+          <div class="pill"><strong>College:</strong> RCPSC</div>
+        </div>
+      </div>
+      <div class="avatar-card">
+        <div class="avatar-initials">FAF</div>
+        <div class="avatar-roll">Roll: 600</div>
+      </div>
+    </section>
+
+    <!-- Personal Identity Table -->
+    <section class="section" id="profile">
+      <h2 class="section-title"><span class="dot"></span> Personal &amp; College Details</h2>
+      <p class="section-subtitle">Complete personal, academic, and residential information organized in a clean table.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Information</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-label">Full Name</td>
+              <td><strong>Md. Fardin Al Fuad</strong></td>
+              <td><span class="status-tag">Verified</span></td>
+            </tr>
+            <tr>
+              <td class="field-label">College</td>
+              <td><strong>Rajshahi Cantonment Public School and College</strong></td>
+              <td><span class="status-tag">Student</span></td>
+            </tr>
+            <tr>
+              <td class="field-label">Roll Number</td>
+              <td><strong>600</strong></td>
+              <td><span class="status-tag">Active</span></td>
+            </tr>
+            <tr>
+              <td class="field-label">From</td>
+              <td>Shapla</td>
+              <td><span class="status-tag">Section / Group</span></td>
+            </tr>
+            <tr>
+              <td class="field-label">Home</td>
+              <td>Padma</td>
+              <td><span class="status-tag">House / Wing</span></td>
+            </tr>
+            <tr>
+              <td class="field-label">Present Address</td>
+              <td>Binodpur, Mirzapur, Islam tawar-1, Rajshahi.</td>
+              <td><span class="status-tag">Rajshahi</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Featured Photo Section -->
+    <section class="section" id="gallery">
+      <h2 class="section-title"><span class="dot"></span> Featured Memory Photo</h2>
+      <p class="section-subtitle">Photo associated with Rajshahi Cantonment Public School and College.</p>
+      <div class="photo-card">
+        <!-- Put your image file (e.g., 6746.jpg) in the same folder as index.html -->
+        <img src="6746.jpg" alt="Rajshahi Cantonment Public School and College Memory" />
+        <div class="photo-caption">
+          <span><strong>College:</strong> Rajshahi Cantonment Public School and College</span>
+          <span><strong>Source Folder:</strong> Storage/emulated/0/DCIM/Facebook</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nicely Presented Lists -->
+    <section class="section" id="lists">
+      <h2 class="section-title"><span class="dot"></span> Highlights, Interests &amp; Goals</h2>
+      <p class="section-subtitle">Structured unordered and ordered lists showcasing strengths and future plans.</p>
+      <div class="lists-grid">
+        <div class="list-card">
+          <h3>Core Strengths &amp; Interests</h3>
+          <ul class="styled-ul">
+            <li>Proud Student of Rajshahi Cantonment Public School and College</li>
+            <li>Web Design &amp; Clean HTML/CSS Layouts</li>
+            <li>Active Participation in Shapla &amp; Padma Activities</li>
+            <li>Continuous Learning &amp; Academic Excellence</li>
+            <li>Teamwork &amp; Community Collaboration</li>
+          </ul>
+        </div>
+
+        <div class="list-card">
+          <h3>Academic &amp; Personal Roadmap</h3>
+          <ol class="styled-ol">
+            <li>Excel in studies at Rajshahi Cantonment Public School and College.</li>
+            <li>Build strong foundational skills in modern web technologies.</li>
+            <li>Maintain top consistency and discipline under Roll 600.</li>
+            <li>Collaborate with peers across Rajshahi on creative projects.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Second Table: Academic & Focus Areas -->
+    <section class="section" id="academics">
+      <h2 class="section-title"><span class="dot"></span> Focus &amp; Skill Matrix</h2>
+      <p class="section-subtitle">Overview of current learning areas and practical progress.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Area / Skill</th>
+              <th>Description</th>
+              <th>Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td><strong>HTML5 Structure</strong></td>
+              <td>Semantic tags, accessible tables, and clean lists</td>
+              <td><span class="status-tag">Proficient</span></td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><strong>CSS3 Styling</strong></td>
+              <td>Responsive layouts, Flexbox, Grid, and modern cards</td>
+              <td><span class="status-tag">Intermediate</span></td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td><strong>Portfolio Building</strong></td>
+              <td>Presenting personal identity, college info, and photo</td>
+              <td><span class="status-tag">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Contact & Address Section -->
+    <section class="section" id="address">
+      <h2 class="section-title"><span class="dot"></span> Full Address</h2>
+      <p class="section-subtitle">Click the button to copy the complete address to your clipboard.</p>
+      <div class="address-box">
+        <div>
+          <strong>Md. Fardin Al Fuad</strong><br />
+          <span id="fullAddress" style="color: var(--text-muted);">
+            Binodpur, Mirzapur, Islam tawar-1, Rajshahi.
+          </span>
+        </div>
+        <button class="copy-btn" onclick="copyAddress()">Copy Address</button>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Md. Fardin Al Fuad (Roll: 600) &bull; Rajshahi Cantonment Public School and College
+    </footer>
+  </div>
+
+  <script>
+    function copyAddress() {
+      const addressText = document.getElementById("fullAddress").innerText.trim();
+      navigator.clipboard.writeText(addressText).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        const originalText = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => {
+          btn.innerText = originalText;
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
